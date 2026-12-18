@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useContext, useState } from "react";
 import { useLoaderData, useParams } from "react-router";
+import { BookContext } from "../context/BookProvider";
 
 const BookDetails = () => {
   const books = useLoaderData();
@@ -23,6 +24,9 @@ const BookDetails = () => {
     yearOfPublishing,
     rating,
   } = detailsBook;
+
+  const { handleReadList, handleWishlist } = useContext(BookContext);
+  console.log();
 
   return (
     <div className="max-w-7xl mx-auto px-5 py-10">
@@ -94,11 +98,17 @@ const BookDetails = () => {
 
           {/* Buttons */}
           <div className="flex gap-3 mt-7">
-            <button className="border border-gray-300 hover:bg-gray-100 px-7 py-3 rounded-lg font-bold">
+            <button
+              onClick={() => handleReadList(detailsBook)}
+              className="border border-gray-300 hover:bg-gray-100 px-7 py-3 rounded-lg font-bold"
+            >
               Read
             </button>
 
-            <button className="bg-[#59C3D0] hover:bg-[#42AEBB] text-white px-7 py-3 rounded-lg font-bold">
+            <button
+              onClick={() => handleWishlist(detailsBook)}
+              className="bg-[#59C3D0] hover:bg-[#42AEBB] text-white px-7 py-3 rounded-lg font-bold"
+            >
               Wishlist
             </button>
           </div>
