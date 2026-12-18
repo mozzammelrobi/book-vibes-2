@@ -1,10 +1,14 @@
 import React from "react";
+import { Link } from "react-router";
 
 const BookCard = ({ book }) => {
-  const { bookName, author, image, category, rating, tags } = book;
+  const { bookId, bookName, author, image, category, rating, tags } = book;
 
   return (
-    <div className="border border-gray-200 rounded-2xl p-5 space-y-4">
+    <Link
+      to={`/bookDetails/${bookId}`}
+      className="border border-gray-200 rounded-2xl p-5 space-y-4"
+    >
       {/* Book Image */}
       <div className="bg-[#F3F3F3] rounded-xl h-[200px] flex items-center justify-center p-5">
         <img src={image} alt={bookName} className="h-full object-contain" />
@@ -40,7 +44,7 @@ const BookCard = ({ book }) => {
           <span className="text-xl">☆</span>
         </div>
       </div>
-    </div>
+    </Link>
   );
 };
 
